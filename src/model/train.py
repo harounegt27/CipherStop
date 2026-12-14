@@ -212,9 +212,9 @@ def train_one_cut(cut, args, device):
             m = compute_metrics(y, p)
             mlflow.log_metrics({f"final_{split_name}_{k}": v for k, v in m.items()})
             log_confusion_matrix(y, p, f"{cut}pct_{split_name}", ckpt_dir) 
-        mlflow.log_artifact(str(ckpt_path), artifact_path="checkpoints")     
+        mlflow.log_artifact(str(ckpt_path), artifact_path="checkpoints")  
+        
         try: 
-        except TypeError:   
             mlflow.pytorch.log_model(model, artifact_path="model")
         except Exception as e:
             print("WARNING: mlflow.pytorch.log_model skipped:", str(e)[:200])
